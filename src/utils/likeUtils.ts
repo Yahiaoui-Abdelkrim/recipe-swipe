@@ -11,7 +11,7 @@ export async function toggleLike(recipe: Recipe & { id: string }) {
     throw new Error('User must be logged in to like recipes');
   }
 
-  const docRef = doc(db, 'liked_recipes', recipe.id);
+  const docRef = doc(db, 'liked_recipes', `${userId}_${recipe.id}`);
   const docSnap = await getDoc(docRef);
 
   if (docSnap.exists()) {
